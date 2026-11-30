@@ -63,7 +63,7 @@ export class CreditLedger {
     transformer: numeric,
   })
   telephonyCostCents: number | null;
-  
+
   @Column({
     name: 'margin_per_minute',
     type: 'numeric',
