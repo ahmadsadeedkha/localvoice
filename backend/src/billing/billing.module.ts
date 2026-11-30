@@ -20,6 +20,7 @@ import { ConfigModule } from '@nestjs/config';
 import { PricingMarginChange } from './pricing-margin-change.entity';
 import { AdminPricingController } from './admin-pricing.controller';
 import { PricingService } from './pricing.service';
+import { TelnyxCostService } from './telnyx-cost.service';
 
 @Module({
   imports: [
@@ -53,6 +54,7 @@ import { PricingService } from './pricing.service';
     InvoicesService,
     WalletService,
     PricingService,
+    TelnyxCostService,
   ],
   exports: [WalletService, InvoicesService, PricingService],
 })

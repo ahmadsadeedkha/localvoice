@@ -18,7 +18,7 @@ type Tenant = {
   slug: string;
   status: TenantStatus;
   industry: string | null;
-  telnyxNumber: string | null;
+  phoneNumbers: string[];
   createdAt: string;
 };
 
@@ -84,7 +84,9 @@ export function TenantsPage() {
       key: "number",
       header: "Phone number",
       cell: (t) => (
-        <span className="font-mono">{t.telnyxNumber ?? "None"}</span>
+        <span className="font-mono">
+          {t.phoneNumbers.length ? t.phoneNumbers.join(", ") : "None"}
+        </span>
       ),
     },
     {
@@ -98,6 +100,9 @@ export function TenantsPage() {
       className: "text-right",
       cell: (t) => (
         <div className="flex justify-end gap-2">
+          <Button asChild size="sm" variant="outline">
+            <Link to={`/tenants/${t.id}/numbers`}>Numbers</Link>
+          </Button>
           <Button asChild size="sm" variant="outline">
             <Link to={`/tenants/${t.id}/billing`}>Billing</Link>
           </Button>

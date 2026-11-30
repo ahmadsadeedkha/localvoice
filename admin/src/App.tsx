@@ -6,6 +6,7 @@ import { BillingPage } from "@/pages/billing";
 import { TenantBillingPage } from "@/pages/tenant-billing";
 import { TenantsPage } from "@/pages/tenants";
 import { PricingPage } from "@/pages/pricing";
+import { TenantNumbersPage } from "@/pages/tenant-numbers";
 
 function SignInPage() {
   return (
@@ -25,6 +26,7 @@ export default function App() {
           <Route path="/tenants" element={<TenantsPage />} />
           <Route path="/tenants/:id/billing" element={<TenantBillingPage />} />
           <Route path="/billing" element={<BillingPage />} />
+          <Route path="/tenants/:id/numbers" element={<TenantNumbersPage />} />
           <Route path="/pricing" element={<PricingPage />} />
         </Route>
       </Route>

@@ -40,6 +40,11 @@ const schema = z
     FRONTEND_URL: z.url().default('http://localhost:3000'),
     STRIPE_SECRET_KEY: z.string().min(1),
     STRIPE_WEBHOOK_SECRET: z.string().min(1),
+    ESTIMATED_TELEPHONY_COST_PER_MINUTE: z.coerce
+      .number()
+      .min(0)
+      .max(100)
+      .default(0.005),
     DEFAULT_MARGIN_PER_MINUTE: z.coerce.number().min(0).max(100).default(0.1),
     BREVO_API_KEY: z.string().optional(),
     EMAIL_FROM_ADDRESS: z.string().optional(),

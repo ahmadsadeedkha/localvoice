@@ -55,6 +55,16 @@ export class CreditLedger {
   providerCostCents: number | null;
 
   @Column({
+    name: 'telephony_cost_cents',
+    type: 'numeric',
+    precision: 12,
+    scale: 4,
+    nullable: true,
+    transformer: numeric,
+  })
+  telephonyCostCents: number | null;
+
+  @Column({
     name: 'margin_per_minute',
     type: 'numeric',
     precision: 8,

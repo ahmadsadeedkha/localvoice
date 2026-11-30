@@ -10,6 +10,8 @@ import {
   Patch,
   Query,
 } from '@nestjs/common';
+import { InjectDataSource } from '@nestjs/typeorm';
+import { DataSource } from 'typeorm';
 import { z } from 'zod';
 import { type Principal } from '../auth/auth.types';
 import { CurrentPrincipal, PlatformAdminOnly } from '../auth/decorators';
@@ -18,13 +20,13 @@ import { TenantsService } from '../tenants/tenants.service';
 
 const statusSchema = z.object({ status: z.enum(TenantStatus) });
 
-const toDto = (t: Tenant) => ({
+const toDto = (t: Tenant, phoneNumbers: string[] = []) => ({
   id: t.id,
   name: t.name,
   slug: t.slug,
   status: t.status,
   industry: t.industry,
-  telnyxNumber: t.telnyxNumber,
+  phoneNumbers,
   createdAt: t.createdAt,
 });
 
@@ -33,14 +35,33 @@ const toDto = (t: Tenant) => ({
 export class AdminController {
   private readonly logger = new Logger(AdminController.name);
 
-  constructor(private readonly tenants: TenantsService) {}
+  constructor(
+    private readonly tenants: TenantsService,
+    @InjectDataSource() private readonly ds: DataSource,
+  ) {}
+
+  private async numbersByTenant(ids: string[]): Promise<Map<string, string[]>> {
+    if (ids.length === 0) return new Map();
+    const rows: { tenantId: string; numbers: string[] }[] = await this.ds.query(
+      `SELECT tenant_id AS "tenantId", array_agg(e164 ORDER BY created_at) AS numbers
+         FROM phone_numbers
+        WHERE tenant_id = ANY($1::uuid[])
+        GROUP BY tenant_id`,
+      [ids],
+    );
+    return new Map(rows.map((r) => [r.tenantId, r.numbers]));
+  }
 
   @Get('tenants')
   async list(@Query('limit') limit?: string, @Query('offset') offset?: string) {
     const take = Math.min(Math.max(Number(limit) || 25, 1), 100);
     const skip = Math.max(Number(offset) || 0, 0);
     const [items, total] = await this.tenants.findAllPaged(take, skip);
-    return { items: items.map(toDto), total };
+    const numbers = await this.numbersByTenant(items.map((t) => t.id));
+    return {
+      items: items.map((t) => toDto(t, numbers.get(t.id) ?? [])),
+      total,
+    };
   }
 
   @Patch('tenants/:id/status')
