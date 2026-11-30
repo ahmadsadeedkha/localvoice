@@ -29,6 +29,7 @@ export interface LedgerRow {
   note: string | null;
   paymentRef: string | null;
   providerCostCents: number | null;
+  telephonyCostCents: number | null;
   marginPerMinute: number | null;
   durationSeconds: number | null;
   callId: string | null;
@@ -77,6 +78,8 @@ export const toAdminLedgerDto = (r: LedgerRow) => ({
   paymentRef: r.paymentRef,
   providerCostCents:
     r.providerCostCents == null ? null : Number(r.providerCostCents),
+  telephonyCostCents:
+    r.telephonyCostCents == null ? null : Number(r.telephonyCostCents),
   marginPerMinute: r.marginPerMinute == null ? null : Number(r.marginPerMinute),
   durationSeconds: r.durationSeconds,
   callId: r.callId,

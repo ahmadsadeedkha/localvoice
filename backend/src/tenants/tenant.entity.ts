@@ -34,10 +34,6 @@ export class Tenant {
   @Column({ name: 'business_phone', type: 'varchar', nullable: true })
   businessPhone!: string | null;
 
-  @Index({ unique: true })
-  @Column({ name: 'telnyx_number', type: 'varchar', nullable: true })
-  telnyxNumber!: string | null;
-
   @Column({ name: 'retell_agent_id', type: 'varchar', nullable: true })
   retellAgentId!: string | null;
 

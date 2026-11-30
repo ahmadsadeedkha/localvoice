@@ -32,6 +32,128 @@ describe('Retell billing integration', () => {
     return { row, builder, events, calls, tenants, queue, service };
   }
 
+  const callEnded = (extra = {}) => ({
+    call_id: 'call-9',
+    call_type: 'phone_call',
+    direction: 'inbound',
+    from_number: '+923001234567',
+    to_number: '+15125550142',
+    start_timestamp: 1_000_000,
+    duration_ms: 60_000,
+    call_cost: { combined_cost: 12.4 },
+    metadata: { tenant_id: tenantId },
+    ...extra,
+  });
+
+  const config = () =>
+    new ConfigService({
+      ESTIMATED_COST_PER_MINUTE: 0.15,
+      ESTIMATED_TELEPHONY_COST_PER_MINUTE: 0.005,
+    });
+
+  const margin = { getMarginPerMinute: jest.fn().mockResolvedValue(0.1) };
+
+  it('adds the Telnyx cost from its record on top of the Retell cost', async () => {
+    const s = setup();
+    const wallets = {
+      chargeForCall: jest.fn().mockResolvedValue({ charged: false }),
+    };
+    const telnyx = {
+      usesTelnyx: jest.fn().mockResolvedValue(true),
+      hasApiKey: () => true,
+      findCallCostCents: jest.fn().mockResolvedValue(0.32),
+    };
+    const processor = new RetellEventsProcessor(
+      wallets as any,
+      s.tenants as any,
+      s.events as any,
+      {} as any,
+      config(),
+      margin as any,
+      telnyx as any,
+      { add: jest.fn() } as any,
+    );
+    await processor.process({
+      name: 'call_ended',
+      data: { call: callEnded(), tenantId },
+    } as any);
+    // (12.4 + 0.32) cents + 0.10 margin for 60 s = 22.72 cents -> 0.23
+    expect(wallets.chargeForCall).toHaveBeenCalledWith(
+      expect.objectContaining({
+        credits: 0.23,
+        providerCostCents: 12.4,
+        telephonyCostCents: 0.32,
+      }),
+    );
+  });
+
+  it('hands off to a delayed job when the Telnyx record is not there yet', async () => {
+    const s = setup();
+    const wallets = { chargeForCall: jest.fn() };
+    const queue = { add: jest.fn() };
+    const telnyx = {
+      usesTelnyx: jest.fn().mockResolvedValue(true),
+      hasApiKey: () => true,
+      findCallCostCents: jest.fn().mockResolvedValue(null),
+    };
+    const processor = new RetellEventsProcessor(
+      wallets as any,
+      s.tenants as any,
+      s.events as any,
+      {} as any,
+      config(),
+      margin as any,
+      telnyx as any,
+      queue as any,
+    );
+    await processor.process({
+      name: 'call_ended',
+      data: { call: callEnded(), tenantId },
+    } as any);
+    expect(wallets.chargeForCall).not.toHaveBeenCalled();
+    expect(queue.add).toHaveBeenCalledWith(
+      'call_telephony_cost',
+      expect.anything(),
+      expect.objectContaining({ delay: 90_000, jobId: 'telephony-call-9' }),
+    );
+  });
+
+  it('bills an estimate and flags it on the final attempt', async () => {
+    const s = setup();
+    const wallets = {
+      chargeForCall: jest.fn().mockResolvedValue({ charged: false }),
+    };
+    const telnyx = {
+      usesTelnyx: jest.fn().mockResolvedValue(true),
+      hasApiKey: () => true,
+      findCallCostCents: jest.fn().mockResolvedValue(null),
+    };
+    const processor = new RetellEventsProcessor(
+      wallets as any,
+      s.tenants as any,
+      s.events as any,
+      {} as any,
+      config(),
+      margin as any,
+      telnyx as any,
+      { add: jest.fn() } as any,
+    );
+    await processor.process({
+      name: 'call_telephony_cost',
+      attemptsMade: 5,
+      opts: { attempts: 6 },
+      data: { call: callEnded(), tenantId },
+    } as any);
+    // (12.4 + 0.5) cents + 0.10 margin = 22.9 cents -> 0.23
+    expect(wallets.chargeForCall).toHaveBeenCalledWith(
+      expect.objectContaining({
+        credits: 0.23,
+        telephonyCostCents: 0.5,
+        note: expect.stringContaining('estimated'),
+      }),
+    );
+  });
+
   it('routes completed calls through the registered ingest path to wallet charging', async () => {
     const s = setup();
     const call = {
@@ -53,8 +175,13 @@ describe('Retell billing integration', () => {
       s.tenants as any,
       s.events as any,
       {} as any,
-      new ConfigService({ ESTIMATED_COST_PER_MINUTE: 0.15 }),
+      new ConfigService({
+        ESTIMATED_COST_PER_MINUTE: 0.15,
+        ESTIMATED_TELEPHONY_COST_PER_MINUTE: 0.005,
+      }),
       pricing as any,
+      { usesTelnyx: jest.fn().mockResolvedValue(false) } as any,
+      { add: jest.fn() } as any,
     );
     await processor.process({ name, data } as any);
     expect(wallets.chargeForCall).toHaveBeenCalledWith(
@@ -117,8 +244,13 @@ describe('Retell billing integration', () => {
       s.tenants as any,
       s.events as any,
       {} as any,
-      new ConfigService({ ESTIMATED_COST_PER_MINUTE: 0.15 }),
+      new ConfigService({
+        ESTIMATED_COST_PER_MINUTE: 0.15,
+        ESTIMATED_TELEPHONY_COST_PER_MINUTE: 0.005,
+      }),
       { getMarginPerMinute: jest.fn() } as any,
+      { usesTelnyx: jest.fn().mockResolvedValue(false) } as any,
+      { add: jest.fn() } as any,
     );
     await processor.process({ name, data } as any);
     expect(wallets.backfillProviderCost).toHaveBeenCalledWith('call-1', 12);
@@ -141,8 +273,13 @@ describe('Retell billing integration', () => {
       s.tenants as any,
       s.events as any,
       {} as any,
-      new ConfigService({ ESTIMATED_COST_PER_MINUTE: 0.15 }),
+      new ConfigService({
+        ESTIMATED_COST_PER_MINUTE: 0.15,
+        ESTIMATED_TELEPHONY_COST_PER_MINUTE: 0.005,
+      }),
       { getMarginPerMinute: jest.fn().mockResolvedValue(0.1) } as any,
+      { usesTelnyx: jest.fn().mockResolvedValue(false) } as any,
+      { add: jest.fn() } as any,
     );
     await processor.process({ name, data } as any);
     // 15 cents estimated cost + 10 cents margin

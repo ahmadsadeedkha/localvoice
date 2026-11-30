@@ -484,7 +484,11 @@ function LedgerSection({ tenantId }: { tenantId: string }) {
       className: "tabular-nums",
       cell: (e) =>
         e.type === "call_charge" && e.providerCostCents != null
-          ? formatMoney(-e.credits - e.providerCostCents / 100, "USD")
+          ? formatMoney(
+              -e.credits -
+                (e.providerCostCents + (e.telephonyCostCents ?? 0)) / 100,
+              "USD",
+            )
           : "—",
     },
   ];

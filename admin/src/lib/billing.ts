@@ -97,6 +97,7 @@ export type AdminLedgerEntry = {
   note: string | null;
   paymentRef: string | null;
   providerCostCents: number | null;
+  telephonyCostCents: number | null;
   marginPerMinute: number | null;
   durationSeconds: number | null;
   callId: string | null;

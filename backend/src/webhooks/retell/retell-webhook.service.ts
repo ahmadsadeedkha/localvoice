@@ -178,7 +178,7 @@ export class RetellWebhookService {
         .createQueryBuilder('t')
         .select('t.id', 'id')
         .where(
-          `t.telnyxNumber = :n OR EXISTS (
+          `EXISTS (
              SELECT 1 FROM phone_numbers p
               WHERE p.tenant_id = t.id AND p.e164 = :n
            )`,

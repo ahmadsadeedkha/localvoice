@@ -36,6 +36,7 @@ export class WalletService {
     callId: string;
     credits: number;
     providerCostCents: number | null;
+    telephonyCostCents?: number | null;
     marginPerMinute?: number | null;
     durationSeconds?: number | null;
     note?: string | null;
@@ -63,6 +64,7 @@ export class WalletService {
         balanceAfter: after,
         callId: p.callId,
         providerCostCents: p.providerCostCents,
+        telephonyCostCents: p.telephonyCostCents ?? null,
         marginPerMinute: p.marginPerMinute ?? null,
         durationSeconds: p.durationSeconds ?? null,
         note: p.note ?? null,
@@ -165,6 +167,7 @@ export class WalletService {
         `SELECT l.id, l.type, l.credits, l.balance_after AS "balanceAfter",
                 l.note, l.payment_ref AS "paymentRef",
                 l.provider_cost_cents AS "providerCostCents",
+                l.telephony_cost_cents AS "telephonyCostCents",
                 l.margin_per_minute AS "marginPerMinute",
                 l.duration_seconds AS "durationSeconds",
                 l.call_id AS "callId", l.created_at AS "createdAt",
