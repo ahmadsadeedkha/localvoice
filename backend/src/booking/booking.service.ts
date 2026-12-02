@@ -6,7 +6,7 @@ import {
   Logger,
 } from '@nestjs/common';
 import { InjectDataSource } from '@nestjs/typeorm';
-import { DataSource, EntityManager } from 'typeorm';
+import { DataSource, EntityManager, MoreThanOrEqual } from 'typeorm';
 import { DateTime } from 'luxon';
 import { Booking } from '../database/entities/booking.entity';
 import {
@@ -14,6 +14,7 @@ import {
   BookingStatus,
 } from '../database/entities/booking-status';
 import { Call } from '../database/entities/call.entity';
+import { normalizePhone } from '../customers/phone';
 import { Service } from '../database/entities/service.entity';
 import {
   AVAILABILITY_PROVIDER,
@@ -100,12 +101,18 @@ export class BookingService {
     const callRow = await this.ds
       .getRepository(Call)
       .findOne({ where: { id: call.callId, tenantId } });
-    let phone = (input.customer_phone ?? '').replace(/[\s\-()]/g, '');
-    if (!phone && callRow?.fromNumber) phone = callRow.fromNumber;
+    // The carrier's caller ID is more reliable than a number the LLM heard, so it
+    // wins. The agent only supplies a number when there is no caller ID (withheld
+    // number, or a web test call).
+    const callerId = callRow?.fromNumber
+      ? normalizePhone(callRow.fromNumber)
+      : null;
+    const phone = callerId ?? normalizePhone(input.customer_phone ?? '') ?? '';
     if (!PHONE_RE.test(phone)) {
       return {
         error: 'missing_phone',
-        message: 'Ask the caller for a phone number we can reach them on.',
+        message:
+          'The caller ID is not available on this call. Ask the caller for a phone number we can reach them on.',
       };
     }
 
@@ -223,6 +230,72 @@ export class BookingService {
       }
       throw e;
     }
+  }
+
+  /**
+   * Voice-flow lookup: the caller's upcoming bookings, matched on the number this
+   * call came from. The number comes from the calls table via the verified call id,
+   * never from the LLM, so a caller cannot look up someone else's appointments.
+   */
+  async findMyBookings(call: CallContext) {
+    const { tenantId } = call;
+
+    const callRow = await this.ds
+      .getRepository(Call)
+      .findOne({ where: { id: call.callId, tenantId } });
+    const phone = callRow?.fromNumber
+      ? normalizePhone(callRow.fromNumber)
+      : null;
+    if (!phone) {
+      return {
+        error: 'no_caller_id',
+        message:
+          'The caller ID is not available on this call, so appointments cannot be looked up. Tell the caller you cannot look it up and offer to take a message.',
+      };
+    }
+
+    const tenantRows = await this.ds.query(
+      `SELECT timezone FROM tenants WHERE id = $1`,
+      [tenantId],
+    );
+    if (!tenantRows.length) throw new Error('Tenant not found');
+    const tz = String(tenantRows[0].timezone);
+
+    const bookings = await this.ds.getRepository(Booking).find({
+      where: {
+        tenantId,
+        customerPhone: phone,
+        status: 'confirmed',
+        endsAt: MoreThanOrEqual(new Date()),
+      },
+      order: { startsAt: 'ASC' },
+      take: 5,
+    });
+
+    if (!bookings.length) {
+      return {
+        found: 0,
+        message:
+          'No upcoming appointments were found for the number this call is coming from.',
+      };
+    }
+
+    const services = await this.ds.getRepository(Service).find({
+      where: bookings.map((b) => ({ id: b.serviceId, tenantId })),
+    });
+    const serviceName = new Map(services.map((x) => [x.id, x.name]));
+
+    return {
+      found: bookings.length,
+      bookings: bookings.map((b) => ({
+        booking_id: b.id,
+        service: serviceName.get(b.serviceId) ?? 'Appointment',
+        when: DateTime.fromJSDate(b.startsAt, { zone: tz }).toFormat(
+          LABEL_FORMAT,
+        ),
+        customer_name: b.customerName,
+      })),
+    };
   }
 
   private bookingResult(booking: Booking, service: Service, timezone: string) {

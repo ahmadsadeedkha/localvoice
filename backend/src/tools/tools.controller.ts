@@ -67,6 +67,14 @@ export class ToolsController {
     return this.booking.bookAppointment(call, body?.args ?? {});
   }
 
+  @Post('find-my-bookings')
+  @HttpCode(200)
+  findMyBookings(@CurrentCall() call: CallContext) {
+    // No args: the number is taken from the call row, never from the LLM.
+    this.log.log(`find_my_bookings call=${call.retellCallId}`);
+    return this.booking.findMyBookings(call);
+  }
+
   @Post('take-message')
   @HttpCode(200)
   takeMessage(
