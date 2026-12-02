@@ -243,7 +243,9 @@ export class BookingService {
     const callRow = await this.ds
       .getRepository(Call)
       .findOne({ where: { id: call.callId, tenantId } });
-    const phone = callRow?.fromNumber ? normalizePhone(callRow.fromNumber) : null;
+    const phone = callRow?.fromNumber
+      ? normalizePhone(callRow.fromNumber)
+      : null;
     if (!phone) {
       return {
         error: 'no_caller_id',
