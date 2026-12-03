@@ -1,5 +1,5 @@
 import { Request } from 'express';
-import { MemberRole } from '../tenants/tenant-member.entity';
+import { MemberRole } from '../database/entities/tenant-member.entity';
 
 export interface Principal {
   userId: string;

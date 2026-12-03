@@ -3,7 +3,7 @@ import {
   ExecutionContext,
   SetMetadata,
 } from '@nestjs/common';
-import { MemberRole } from '../tenants/tenant-member.entity';
+import { MemberRole } from '../database/entities/tenant-member.entity';
 import { AuthedRequest } from './auth.types';
 
 export const IS_PUBLIC_KEY = 'isPublic';

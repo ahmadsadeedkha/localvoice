@@ -1,7 +1,7 @@
 import { DataSource, EntityManager } from 'typeorm';
-import { TenantWallet } from './tenant-wallet.entity';
-import { CreditLedger } from './credit-ledger.entity';
-import { Tenant, TenantStatus } from '../tenants/tenant.entity';
+import { TenantWallet } from '../database/entities/tenant-wallet.entity';
+import { CreditLedger } from '../database/entities/credit-ledger.entity';
+import { Tenant, TenantStatus } from '../database/entities/tenant.entity';
 import { ConfigService } from '@nestjs/config';
 import { type LedgerGroup, type LedgerRow } from './ledger.dto';
 import {

@@ -1,7 +1,7 @@
 import { Controller, ForbiddenException, Get, Query } from '@nestjs/common';
 import { type Principal } from '../auth/auth.types';
 import { CurrentPrincipal, Roles } from '../auth/decorators';
-import { MemberRole } from '../tenants/tenant-member.entity';
+import { MemberRole } from '../database/entities/tenant-member.entity';
 import { InvoicesService } from './invoices.service';
 import { parseLedgerQuery, toTenantLedgerDto } from './ledger.dto';
 import { WalletService } from './wallet.service';

@@ -4,7 +4,7 @@ import { ConfigService } from '@nestjs/config';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Job } from 'bullmq';
 import { Repository } from 'typeorm';
-import { Invoice } from '../billing/invoice.entity';
+import { Invoice } from '../database/entities/invoice.entity';
 import { EmailService } from './email.service';
 import {
   buildNotification,

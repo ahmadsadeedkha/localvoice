@@ -1,6 +1,6 @@
 import { ConfigService } from '@nestjs/config';
 import { WalletService } from './wallet.service';
-import { Tenant, TenantStatus } from '../tenants/tenant.entity';
+import { Tenant, TenantStatus } from '../database/entities/tenant.entity';
 
 it('uses validated numeric configuration to cap call duration and enforce minimum balance', async () => {
   const wallet = { balanceCredits: 10, creditLimit: 0, blockedReason: null };

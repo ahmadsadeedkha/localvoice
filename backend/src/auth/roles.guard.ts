@@ -5,7 +5,7 @@ import {
   Injectable,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { MemberRole } from '../tenants/tenant-member.entity';
+import { MemberRole } from '../database/entities/tenant-member.entity';
 import { AuthedRequest } from './auth.types';
 import { IS_PUBLIC_KEY, PLATFORM_ADMIN_KEY, ROLES_KEY } from './decorators';
 

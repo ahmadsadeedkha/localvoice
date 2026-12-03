@@ -10,7 +10,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { OAuth2Client } from 'google-auth-library';
 import { calendar, type calendar_v3 } from '@googleapis/calendar';
-import { GoogleCalendarConnection } from './google-calendar-connection.entity';
+import { GoogleCalendarConnection } from '../../database/entities/google-calendar-connection.entity';
 import { createState, verifyState } from './oauth-state';
 import { decryptSecret, encryptSecret, parseKey } from './token-crypto';
 

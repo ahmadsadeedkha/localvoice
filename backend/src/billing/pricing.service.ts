@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { DataSource } from 'typeorm';
-import { PricingMarginChange } from './pricing-margin-change.entity';
+import { PricingMarginChange } from '../database/entities/pricing-margin-change.entity';
 
 @Injectable()
 export class PricingService {

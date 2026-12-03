@@ -2,7 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { BillingModule } from '../billing/billing.module';
-import { Payment } from './payment.entity';
+import { Payment } from '../database/entities/payment.entity';
 import { PAYMENTS_PROVIDER } from './payments-provider.interface';
 import { PaymentsController } from './payments.controller';
 import { PaymentsService } from './payments.service';

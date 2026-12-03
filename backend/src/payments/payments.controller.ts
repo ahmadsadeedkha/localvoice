@@ -9,7 +9,7 @@ import {
 import { z } from 'zod';
 import { type Principal } from '../auth/auth.types';
 import { CurrentPrincipal, Roles } from '../auth/decorators';
-import { MemberRole } from '../tenants/tenant-member.entity';
+import { MemberRole } from '../database/entities/tenant-member.entity';
 import {
   MAX_TOPUP_CENTS,
   MIN_TOPUP_CENTS,

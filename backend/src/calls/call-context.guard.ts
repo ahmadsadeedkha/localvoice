@@ -11,7 +11,7 @@ import Retell from 'retell-sdk';
 import { CallsService } from './calls.service';
 import { CallContext } from './call-context.types';
 import { TenantsService } from '../tenants/tenants.service';
-import { TenantStatus } from '../tenants/tenant.entity';
+import { TenantStatus } from '../database/entities/tenant.entity';
 
 /**
  * 1. Verifies the request really came from Retell (signature over the RAW body).
