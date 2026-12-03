@@ -1,7 +1,7 @@
 import { DataSource, EntityManager } from 'typeorm';
-import { TenantWallet } from '../database/entities/tenant-wallet.entity';
-import { CreditLedger } from '../database/entities/credit-ledger.entity';
-import { Tenant, TenantStatus } from '../database/entities/tenant.entity';
+import { TenantWallet } from '../../database/entities/tenant-wallet.entity';
+import { CreditLedger } from '../../database/entities/credit-ledger.entity';
+import { Tenant, TenantStatus } from '../../database/entities/tenant.entity';
 import { ConfigService } from '@nestjs/config';
 import { type LedgerGroup, type LedgerRow } from './ledger.dto';
 import {
@@ -11,7 +11,7 @@ import {
   Injectable,
   Optional,
 } from '@nestjs/common';
-import { PricingService } from './pricing.service';
+import { PricingService } from '../pricing/pricing.service';
 
 export type CallGate =
   | { allowed: true; maxDurationMs: number }

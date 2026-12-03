@@ -17,6 +17,7 @@ import { QueueModule } from './queue/queue.module';
 import { GoogleCalendarModule } from './integrations/google/google-calendar.module';
 import { CalendarSyncModule } from './calendar-sync/calendar-sync.module';
 import { BillingModule } from './billing/billing.module';
+import { RetellModule } from './retell/retell.module';
 import { PaymentsModule } from './payments/payments.module';
 import { NotificationsModule } from './notifications/notifications.module';
 
@@ -55,6 +56,7 @@ import { NotificationsModule } from './notifications/notifications.module';
     GoogleCalendarModule,
     CalendarSyncModule,
     BillingModule,
+    RetellModule,
     PaymentsModule,
     NotificationsModule,
   ],

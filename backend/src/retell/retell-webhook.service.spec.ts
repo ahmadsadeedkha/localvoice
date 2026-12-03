@@ -1,6 +1,6 @@
 import { RetellWebhookService } from './retell-webhook.service';
-import { WebhookEventStatus } from '../../database/entities/webhook-event.entity';
-import { RetellEventsProcessor } from '../../billing/retell-events.processor';
+import { WebhookEventStatus } from '../database/entities/webhook-event.entity';
+import { RetellEventsProcessor } from './retell-events.processor';
 import { ConfigService } from '@nestjs/config';
 
 describe('Retell billing integration', () => {

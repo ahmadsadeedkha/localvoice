@@ -4,13 +4,13 @@ import { Repository } from 'typeorm';
 import { InjectQueue } from '@nestjs/bullmq';
 import { type Queue } from 'bullmq';
 import type { QueryDeepPartialEntity } from 'typeorm/query-builder/QueryPartialEntity';
-import { Call } from '../../database/entities/call.entity';
-import { Tenant } from '../../database/entities/tenant.entity';
+import { Call } from '../database/entities/call.entity';
+import { Tenant } from '../database/entities/tenant.entity';
 import {
   WebhookEvent,
   WebhookEventStatus,
   WebhookProvider,
-} from '../../database/entities/webhook-event.entity';
+} from '../database/entities/webhook-event.entity';
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

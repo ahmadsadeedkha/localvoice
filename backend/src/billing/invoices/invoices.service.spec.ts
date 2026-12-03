@@ -3,8 +3,8 @@ import {
   monthStartUtc,
   toInvoiceDto,
 } from './invoices.service';
-import { Invoice, InvoiceStatus } from '../database/entities/invoice.entity';
-import { WalletService } from './wallet.service';
+import { Invoice, InvoiceStatus } from '../../database/entities/invoice.entity';
+import { WalletService } from '../wallet/wallet.service';
 import { BadRequestException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 

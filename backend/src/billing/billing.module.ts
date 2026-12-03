@@ -1,26 +1,22 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { BullModule } from '@nestjs/bullmq';
-import { RetellInboundController } from './retell-inbound.controller';
-import { AdminBillingController } from './admin-billing.controller';
-import { AdminInvoicesController } from './admin-invoices.controller';
-import { BillingController } from './billing.controller';
-import { RetellEventsProcessor } from './retell-events.processor';
-import { BillingJobsProcessor } from './billing-jobs.processor';
-import { BillingSchedulerService } from './billing-scheduler.service';
-import { BillingSettingsService } from './billing-settings.service';
-import { InvoicesService } from './invoices.service';
-import { WalletService } from './wallet.service';
-import { TenantWallet } from '../database/entities/tenant-wallet.entity';
 import { CreditLedger } from '../database/entities/credit-ledger.entity';
 import { Invoice } from '../database/entities/invoice.entity';
-import { WebhookEvent } from '../database/entities/webhook-event.entity';
-import { Tenant } from '../database/entities/tenant.entity';
-import { ConfigModule } from '@nestjs/config';
 import { PricingMarginChange } from '../database/entities/pricing-margin-change.entity';
-import { AdminPricingController } from './admin-pricing.controller';
-import { PricingService } from './pricing.service';
-import { TelnyxCostService } from './telnyx-cost.service';
+import { TenantWallet } from '../database/entities/tenant-wallet.entity';
+import { BillingController } from './billing.controller';
+import { AdminInvoicesController } from './invoices/admin-invoices.controller';
+import { BillingJobsProcessor } from './invoices/billing-jobs.processor';
+import { BillingSchedulerService } from './invoices/billing-scheduler.service';
+import { InvoicesService } from './invoices/invoices.service';
+import { AdminPricingController } from './pricing/admin-pricing.controller';
+import { PricingService } from './pricing/pricing.service';
+import { TelnyxCostService } from './pricing/telnyx-cost.service';
+import { AdminBillingController } from './wallet/admin-billing.controller';
+import { BillingSettingsService } from './wallet/billing-settings.service';
+import { WalletService } from './wallet/wallet.service';
 
 @Module({
   imports: [
@@ -29,25 +25,20 @@ import { TelnyxCostService } from './telnyx-cost.service';
       TenantWallet,
       CreditLedger,
       Invoice,
-      WebhookEvent,
-      Tenant,
       PricingMarginChange,
     ]),
     BullModule.registerQueue(
-      { name: 'retell-events' },
       { name: 'notifications' },
       { name: 'billing-jobs' },
     ),
   ],
   controllers: [
-    RetellInboundController,
     AdminBillingController,
     AdminInvoicesController,
     BillingController,
     AdminPricingController,
   ],
   providers: [
-    RetellEventsProcessor,
     BillingJobsProcessor,
     BillingSchedulerService,
     BillingSettingsService,
@@ -56,6 +47,6 @@ import { TelnyxCostService } from './telnyx-cost.service';
     PricingService,
     TelnyxCostService,
   ],
-  exports: [WalletService, InvoicesService, PricingService],
+  exports: [WalletService, InvoicesService, PricingService, TelnyxCostService],
 })
 export class BillingModule {}

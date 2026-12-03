@@ -6,7 +6,7 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { DataSource } from 'typeorm';
-import { WalletService } from '../billing/wallet.service';
+import { WalletService } from '../billing/wallet/wallet.service';
 import { Payment } from '../database/entities/payment.entity';
 import {
   PAYMENTS_PROVIDER,

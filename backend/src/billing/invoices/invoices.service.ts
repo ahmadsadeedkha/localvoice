@@ -17,9 +17,9 @@ import {
   Raw,
   Repository,
 } from 'typeorm';
-import { Invoice, InvoiceStatus } from '../database/entities/invoice.entity';
-import { TenantWallet } from '../database/entities/tenant-wallet.entity';
-import { WalletService } from './wallet.service';
+import { Invoice, InvoiceStatus } from '../../database/entities/invoice.entity';
+import { TenantWallet } from '../../database/entities/tenant-wallet.entity';
+import { WalletService } from '../wallet/wallet.service';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const DEFAULT_INVOICE_DUE_DAYS = 7;

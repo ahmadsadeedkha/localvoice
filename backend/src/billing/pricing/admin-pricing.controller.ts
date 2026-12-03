@@ -8,8 +8,8 @@ import {
   Put,
 } from '@nestjs/common';
 import { z } from 'zod';
-import { type Principal } from '../auth/auth.types';
-import { CurrentPrincipal, PlatformAdminOnly } from '../auth/decorators';
+import { type Principal } from '../../auth/auth.types';
+import { CurrentPrincipal, PlatformAdminOnly } from '../../auth/decorators';
 import { PricingService } from './pricing.service';
 
 const marginSchema = z.object({
