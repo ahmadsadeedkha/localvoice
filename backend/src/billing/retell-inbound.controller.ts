@@ -14,7 +14,7 @@ import { Repository } from 'typeorm';
 import { Request } from 'express';
 import Retell from 'retell-sdk';
 import { WalletService } from './wallet.service';
-import { Tenant, TenantStatus } from '../tenants/tenant.entity';
+import { Tenant, TenantStatus } from '../database/entities/tenant.entity';
 import { Public } from '../auth/decorators';
 import { ConfigService } from '@nestjs/config';
 

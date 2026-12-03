@@ -14,8 +14,8 @@ import { MessagesService } from '../messages/messages.service';
 import { AvailabilityModule } from '../availability/availability.module';
 import { Service } from '../database/entities/service.entity';
 import { BusinessHours } from '../database/entities/business-hours.entity';
-import { Tenant } from '../tenants/tenant.entity';
-import { TenantMember } from '../tenants/tenant-member.entity';
+import { Tenant } from '../database/entities/tenant.entity';
+import { TenantMember } from '../database/entities/tenant-member.entity';
 
 @Module({
   providers: [{ provide: CallsService, useValue: {} }],

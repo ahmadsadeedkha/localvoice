@@ -15,7 +15,7 @@ import { DataSource } from 'typeorm';
 import { z } from 'zod';
 import { type Principal } from '../auth/auth.types';
 import { CurrentPrincipal, PlatformAdminOnly } from '../auth/decorators';
-import { Tenant, TenantStatus } from '../tenants/tenant.entity';
+import { Tenant, TenantStatus } from '../database/entities/tenant.entity';
 import { TenantsService } from '../tenants/tenants.service';
 
 const statusSchema = z.object({ status: z.enum(TenantStatus) });

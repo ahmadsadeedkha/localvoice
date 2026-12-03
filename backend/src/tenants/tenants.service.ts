@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { Tenant, TenantStatus } from './tenant.entity';
+import { Tenant, TenantStatus } from '../database/entities/tenant.entity';
 
 /** New tenants start in this timezone until they change it in settings. */
 const DEFAULT_TIMEZONE = process.env.DEFAULT_TIMEZONE ?? 'Asia/Karachi';

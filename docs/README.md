@@ -4,12 +4,12 @@ Multi-tenant AI voice receptionist for local service businesses (HVAC, plumbing,
 
 ## Documentation
 
-| Document                            | What it covers                                                   |
-| ----------------------------------- | ---------------------------------------------------------------- |
-| [Architecture](./architecture.md)   | System components, call and booking flows, calendar sync, data model, multi-tenancy, security |
-| [API Reference](./api.md)           | REST endpoints, agent tool endpoints, webhooks, OAuth callback   |
-| [Development](./development.md)     | Local setup, environment variables, migrations, testing, Git workflow |
-| [Deployment](./deployment.md)       | Environments, hosting, release process, rollback                 |
+| Document                          | What it covers                                                                                |
+| --------------------------------- | --------------------------------------------------------------------------------------------- |
+| [Architecture](./architecture.md) | System components, call and booking flows, calendar sync, data model, multi-tenancy, security |
+| [API Reference](./api.md)         | REST endpoints, agent tool endpoints, webhooks, OAuth callback                                |
+| [Development](./development.md)   | Local setup, environment variables, migrations, testing, Git workflow                         |
+| [Deployment](./deployment.md)     | Environments, hosting, release process, rollback                                              |
 
 ## Repository layout
 
@@ -27,37 +27,38 @@ localvoice/
 
 ## Tech stack
 
-| Area              | Choice                                       |
-| ----------------- | -------------------------------------------- |
-| Voice agent       | Retell AI (single-prompt agent + custom functions) |
-| Telephony / SMS   | Telnyx (SIP trunk into Retell)      |
-| Backend           | NestJS 11, TypeScript, TypeORM, Zod, Luxon   |
-| Database          | PostgreSQL 16                                |
-| Queue             | Redis 7 + BullMQ                             |
-| Business app      | Next.js 16, Tailwind v4, shadcn/ui           |
-| Operator console  | React + Vite                                 |
-| Auth              | Clerk (organizations = tenants)              |
-| Calendar          | Google Calendar (OAuth; free/busy + event sync) |
-| Hosting           | Render (backend), Vercel (frontend, admin)   |
-| CI                | GitHub Actions                               |
+| Area             | Choice                                             |
+| ---------------- | -------------------------------------------------- |
+| Voice agent      | Retell AI (single-prompt agent + custom functions) |
+| Telephony / SMS  | Telnyx (SIP trunk into Retell)                     |
+| Backend          | NestJS 11, TypeScript, TypeORM, Zod, Luxon         |
+| Database         | PostgreSQL 16                                      |
+| Queue            | Redis 7 + BullMQ                                   |
+| Business app     | Next.js 16, Tailwind v4, shadcn/ui                 |
+| Operator console | React + Vite                                       |
+| Auth             | Clerk (organizations = tenants)                    |
+| Calendar         | Google Calendar (OAuth; free/busy + event sync)    |
+| Hosting          | Render (backend), Vercel (frontend, admin)         |
+| CI               | GitHub Actions                                     |
 
 ## Status
 
-| Area                                             | Status         |
-| ------------------------------------------------ | -------------- |
-| Repo, CI, local infra                            | Done           |
-| Auth, roles, Clerk → tenant sync                 | Done           |
-| Retell webhook ingest (calls, transcripts, analysis) | Done       |
-| Agent tools: business info, availability, booking | Done           |
-| Agent tools: take message, transfer request      | Done (no live transfer yet) |
-| Google Calendar: connect, calendar picker, free/busy, event sync | Done |
-| Appointment cancel, reschedule and sync retry from the dashboard | Done |
-| Business app: dashboard, calls, appointments, services & hours, customers, messages, integrations | Done |
-| Operator console: tenant list and status         | Done           |
-| Staging deployment                               | Done           |
-| Telephony (phone numbers, live transfer, SMS)    | Not started (provider decision pending) |
-| Post-call summaries (email/SMS)                  | Not started    |
-| Production deployment and pilot                  | Not started    |
+| Area                                                                                              | Status                      |
+| ------------------------------------------------------------------------------------------------- | --------------------------- |
+| Repo, CI, local infra                                                                             | Done                        |
+| Auth, roles, Clerk → tenant sync                                                                  | Done                        |
+| Retell webhook ingest (calls, transcripts, analysis)                                              | Done                        |
+| Agent tools: business info, availability, booking                                                 | Done                        |
+| Agent tools: take message, transfer request                                                       | Done (no live transfer yet) |
+| Google Calendar: connect, calendar picker, free/busy, event sync                                  | Done                        |
+| Appointment cancel, reschedule and sync retry from the dashboard                                  | Done                        |
+| Business app: dashboard, calls, appointments, services & hours, customers, messages, integrations | Done                        |
+| Operator console: tenant list and status                                                          | Done                        |
+| Staging deployment                                                                                | Done                        |
+| Telephony: Telnyx number and SIP trunk into Retell                                                | Done                        |
+| Billing: Stripe top-ups, credit ledger, postpaid invoices, in-app notifications                   | Done                        |
+| Customer SMS, live transfer, Post-call summaries (email/SMS)                                      | Not started                 |
+| Production deployment and pilot                                                                   | Not started                 |
 
 ## Quick start
 

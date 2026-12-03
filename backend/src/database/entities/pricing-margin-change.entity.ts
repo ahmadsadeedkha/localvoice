@@ -4,7 +4,7 @@ import {
   Entity,
   PrimaryGeneratedColumn,
 } from 'typeorm';
-import { numeric } from '../common/numeric.transformer';
+import { numeric } from '../../common/numeric.transformer';
 
 @Entity('pricing_margin_changes')
 export class PricingMarginChange {

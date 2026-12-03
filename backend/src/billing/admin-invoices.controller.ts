@@ -19,7 +19,7 @@ import {
   monthStartUtc,
   toInvoiceDto,
 } from './invoices.service';
-import { type TenantWallet } from './tenant-wallet.entity';
+import { type TenantWallet } from '../database/entities/tenant-wallet.entity';
 
 const settingsSchema = z.strictObject({
   billingMode: z.enum(['prepaid', 'postpaid']).optional(),

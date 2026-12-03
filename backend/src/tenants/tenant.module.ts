@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { Tenant } from './tenant.entity';
-import { TenantMember } from './tenant-member.entity';
+import { Tenant } from '../database/entities/tenant.entity';
+import { TenantMember } from '../database/entities/tenant-member.entity';
 import { TenantsService } from './tenants.service';
 
 @Module({

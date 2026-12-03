@@ -1,7 +1,7 @@
 import { ExecutionContext } from '@nestjs/common';
 import Retell from 'retell-sdk';
 import { CallContextGuard } from './call-context.guard';
-import { TenantStatus } from '../tenants/tenant.entity';
+import { TenantStatus } from '../database/entities/tenant.entity';
 
 describe('tool call tenant suspension', () => {
   const oldKey = process.env.RETELL_API_KEY;

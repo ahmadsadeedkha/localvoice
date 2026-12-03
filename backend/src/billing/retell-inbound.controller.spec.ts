@@ -5,7 +5,7 @@ import { AuthGuard } from '../auth/auth.guard';
 import { RolesGuard } from '../auth/roles.guard';
 import Retell from 'retell-sdk';
 import { WalletService } from './wallet.service';
-import { TenantStatus } from '../tenants/tenant.entity';
+import { TenantStatus } from '../database/entities/tenant.entity';
 import { ConfigService } from '@nestjs/config';
 
 it('allows provider inbound webhooks through session guards to signature verification', async () => {

@@ -14,7 +14,7 @@ import { z } from 'zod';
 import { type Principal } from '../auth/auth.types';
 import { CurrentPrincipal, Roles } from '../auth/decorators';
 import { requireTenant } from '../auth/require-tenant';
-import { MemberRole } from '../tenants/tenant-member.entity';
+import { MemberRole } from '../database/entities/tenant-member.entity';
 import { AppointmentChangesService } from './appointment-changes.service';
 
 const rescheduleSchema = z.object({ start: z.string().min(1).max(64) });

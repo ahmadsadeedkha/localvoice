@@ -1,5 +1,5 @@
 import { RetellWebhookService } from './retell-webhook.service';
-import { WebhookEventStatus } from '../webhook-event.entity';
+import { WebhookEventStatus } from '../../database/entities/webhook-event.entity';
 import { RetellEventsProcessor } from '../../billing/retell-events.processor';
 import { ConfigService } from '@nestjs/config';
 

@@ -1,4 +1,4 @@
-import { MemberRole } from '../tenants/tenant-member.entity';
+import { MemberRole } from '../database/entities/tenant-member.entity';
 
 // Maps a Clerk organization role to our own role. Shared by the auth guard
 // (live session) and the Clerk webhook handler (membership sync).

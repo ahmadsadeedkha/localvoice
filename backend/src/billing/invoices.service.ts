@@ -17,8 +17,8 @@ import {
   Raw,
   Repository,
 } from 'typeorm';
-import { Invoice, InvoiceStatus } from './invoice.entity';
-import { TenantWallet } from './tenant-wallet.entity';
+import { Invoice, InvoiceStatus } from '../database/entities/invoice.entity';
+import { TenantWallet } from '../database/entities/tenant-wallet.entity';
 import { WalletService } from './wallet.service';
 
 const DAY_MS = 24 * 60 * 60 * 1000;

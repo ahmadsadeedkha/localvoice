@@ -8,12 +8,12 @@ import { WalletService } from './wallet.service';
 import { PricingService } from './pricing.service';
 import { TelnyxCostService } from './telnyx-cost.service';
 import { computeCallCharge } from './call-pricing';
-import { Tenant } from '../tenants/tenant.entity';
+import { Tenant } from '../database/entities/tenant.entity';
 import {
   WebhookEvent,
   WebhookEventStatus,
   WebhookProvider,
-} from '../webhooks/webhook-event.entity';
+} from '../database/entities/webhook-event.entity';
 
 // Telnyx records can take a while to appear: wait, then retry for ~15 more minutes
 const TELEPHONY_FIRST_DELAY_MS = 90_000;
