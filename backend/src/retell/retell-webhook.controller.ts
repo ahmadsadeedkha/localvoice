@@ -12,7 +12,7 @@ import type { RawBodyRequest } from '@nestjs/common';
 import type { Request } from 'express';
 import { verifyRetellSignature } from './retell-signature';
 import { RetellWebhookService } from './retell-webhook.service';
-import { Public } from '../../auth/decorators';
+import { Public } from '../auth/decorators';
 
 @Controller('webhooks/retell')
 export class RetellWebhookController {

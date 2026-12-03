@@ -5,8 +5,8 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { DataSource } from 'typeorm';
-import { TenantWallet } from '../database/entities/tenant-wallet.entity';
-import { Invoice, InvoiceStatus } from '../database/entities/invoice.entity';
+import { TenantWallet } from '../../database/entities/tenant-wallet.entity';
+import { Invoice, InvoiceStatus } from '../../database/entities/invoice.entity';
 
 export interface BillingSettingsPatch {
   billingMode?: 'prepaid' | 'postpaid';

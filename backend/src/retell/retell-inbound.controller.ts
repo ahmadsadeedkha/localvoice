@@ -13,7 +13,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Request } from 'express';
 import Retell from 'retell-sdk';
-import { WalletService } from './wallet.service';
+import { WalletService } from '../billing/wallet/wallet.service';
 import { Tenant, TenantStatus } from '../database/entities/tenant.entity';
 import { Public } from '../auth/decorators';
 import { ConfigService } from '@nestjs/config';

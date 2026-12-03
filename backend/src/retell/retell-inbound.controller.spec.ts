@@ -4,7 +4,7 @@ import { RetellInboundController } from './retell-inbound.controller';
 import { AuthGuard } from '../auth/auth.guard';
 import { RolesGuard } from '../auth/roles.guard';
 import Retell from 'retell-sdk';
-import { WalletService } from './wallet.service';
+import { WalletService } from '../billing/wallet/wallet.service';
 import { TenantStatus } from '../database/entities/tenant.entity';
 import { ConfigService } from '@nestjs/config';
 

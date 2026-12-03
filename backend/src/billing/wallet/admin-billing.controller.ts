@@ -11,8 +11,8 @@ import {
   Query,
 } from '@nestjs/common';
 import { z } from 'zod';
-import { type Principal } from '../auth/auth.types';
-import { CurrentPrincipal, PlatformAdminOnly } from '../auth/decorators';
+import { type Principal } from '../../auth/auth.types';
+import { CurrentPrincipal, PlatformAdminOnly } from '../../auth/decorators';
 import { parseLedgerQuery, toAdminLedgerDto } from './ledger.dto';
 import { WalletService } from './wallet.service';
 

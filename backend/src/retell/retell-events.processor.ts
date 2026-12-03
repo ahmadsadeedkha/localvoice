@@ -4,10 +4,10 @@ import { Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Job, Queue } from 'bullmq';
 import { ConfigService } from '@nestjs/config';
-import { WalletService } from './wallet.service';
-import { PricingService } from './pricing.service';
-import { TelnyxCostService } from './telnyx-cost.service';
-import { computeCallCharge } from './call-pricing';
+import { WalletService } from '../billing/wallet/wallet.service';
+import { PricingService } from '../billing/pricing/pricing.service';
+import { TelnyxCostService } from '../billing/pricing/telnyx-cost.service';
+import { computeCallCharge } from '../billing/pricing/call-pricing';
 import { Tenant } from '../database/entities/tenant.entity';
 import {
   WebhookEvent,

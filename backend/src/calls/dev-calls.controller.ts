@@ -12,7 +12,7 @@ import {
 import { ConfigService } from '@nestjs/config';
 import { CallsService } from './calls.service';
 import { Public } from '../auth/decorators';
-import { WalletService } from '../billing/wallet.service';
+import { WalletService } from '../billing/wallet/wallet.service';
 
 /**
  * DEV ONLY. Disabled in production unless explicitly enabled in validated config.

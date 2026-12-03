@@ -11,15 +11,15 @@ import {
   Post,
 } from '@nestjs/common';
 import { z } from 'zod';
-import { type Principal } from '../auth/auth.types';
-import { CurrentPrincipal, PlatformAdminOnly } from '../auth/decorators';
-import { BillingSettingsService } from './billing-settings.service';
+import { type Principal } from '../../auth/auth.types';
+import { CurrentPrincipal, PlatformAdminOnly } from '../../auth/decorators';
+import { BillingSettingsService } from '../wallet/billing-settings.service';
 import {
   InvoicesService,
   monthStartUtc,
   toInvoiceDto,
 } from './invoices.service';
-import { type TenantWallet } from '../database/entities/tenant-wallet.entity';
+import { type TenantWallet } from '../../database/entities/tenant-wallet.entity';
 
 const settingsSchema = z.strictObject({
   billingMode: z.enum(['prepaid', 'postpaid']).optional(),
